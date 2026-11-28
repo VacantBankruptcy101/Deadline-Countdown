@@ -1,0 +1,1863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>CISP Team Project Research Paper — Davenport University Lock Screen</title>
+  <style>
+    :root {
+      --du-red: #EE3124;
+      --du-red-dark: #B81D13;
+      --du-black: #2D2A26;
+      --du-deep: #141210;
+      --du-dark-gray: #54565B;
+      --du-light-gray: #C8C7C7;
+      --du-white: #FFFFFF;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      background-color: #111010;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      color: var(--du-white);
+    }
+
+    /* 9:16 Mobile Portrait Lock Screen Shell */
+    .phone-frame {
+      position: relative;
+      width: min(100vw, 56.25vh);
+      height: min(100vh, 177.78vw);
+      max-width: 430px;
+      max-height: 932px;
+      background-color: var(--du-red);
+      border-radius: 34px;
+      border: 4px solid var(--du-black);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75), inset 0 0 0 2px rgba(255, 255, 255, 0.14);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    @media (max-width: 480px) {
+      .phone-frame {
+        width: 100vw;
+        height: 100vh;
+        max-width: none;
+        max-height: none;
+        border-radius: 0;
+        border: none;
+      }
+    }
+
+    /* Outlined & Filled Lock Screen Typography */
+    .du-outlined-text {
+      color: var(--du-white);
+      -webkit-text-stroke: 2px var(--du-black);
+      paint-order: stroke fill;
+      text-shadow:
+        -1.5px -1.5px 0 var(--du-black),
+         1.5px -1.5px 0 var(--du-black),
+        -1.5px  1.5px 0 var(--du-black),
+         1.5px  1.5px 0 var(--du-black),
+         0px    3px   6px rgba(0, 0, 0, 0.35);
+    }
+
+    .du-outlined-gold {
+      color: #FFF7D6;
+      -webkit-text-stroke: 2px var(--du-black);
+      paint-order: stroke fill;
+      text-shadow:
+        -1.5px -1.5px 0 var(--du-black),
+         1.5px -1.5px 0 var(--du-black),
+        -1.5px  1.5px 0 var(--du-black),
+         1.5px  1.5px 0 var(--du-black),
+         0px    2px   5px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Top Status Bar */
+    .status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 18px 4px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      color: var(--du-white);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+      flex-shrink: 0;
+    }
+
+    .status-icons {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Top Lock Screen Clock & Countdown Area */
+    .top-lock-area {
+      padding: 2px 14px 10px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .lock-icon-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--du-black);
+      color: var(--du-white);
+      border: 1.5px solid var(--du-white);
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .hero-clock {
+      font-size: clamp(44px, 11vw, 60px);
+      font-weight: 900;
+      line-height: 0.96;
+      letter-spacing: -0.02em;
+      -webkit-text-stroke: 3px var(--du-black);
+    }
+
+    .hero-date {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      -webkit-text-stroke: 1.3px var(--du-black);
+    }
+
+    /* Countdown Panel */
+    .countdown-card {
+      width: 100%;
+      background: rgba(20, 18, 16, 0.88);
+      border: 2px solid var(--du-black);
+      border-radius: 14px;
+      padding: 7px 10px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    .countdown-title {
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--du-light-gray);
+      margin-bottom: 4px;
+    }
+
+    .countdown-title span {
+      color: var(--du-white);
+      background: var(--du-red);
+      padding: 1px 6px;
+      border-radius: 4px;
+      margin-left: 4px;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .cd-box {
+      background: var(--du-black);
+      border: 1.5px solid var(--du-dark-gray);
+      border-radius: 9px;
+      padding: 4px 2px;
+    }
+
+    .cd-num {
+      font-size: 19px;
+      font-weight: 900;
+      line-height: 1.05;
+      color: var(--du-white);
+      -webkit-text-stroke: 1.4px var(--du-red-dark);
+      paint-order: stroke fill;
+    }
+
+    .cd-lbl {
+      font-size: 8.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--du-light-gray);
+    }
+
+    /* Future Milestones Ticker */
+    .milestone-banner {
+      width: 100%;
+      background: var(--du-white);
+      border: 2.5px solid var(--du-black);
+      border-radius: 12px;
+      padding: 6px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+      transition: transform 0.12s ease;
+    }
+
+    .milestone-banner:active {
+      transform: scale(0.985);
+    }
+
+    .milestone-pill {
+      background: var(--du-red);
+      color: var(--du-white);
+      font-size: 9px;
+      font-weight: 900;
+      letter-spacing: 0.07em;
+      padding: 3px 7px;
+      border-radius: 6px;
+      border: 1.5px solid var(--du-black);
+      text-transform: uppercase;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .milestone-text-wrap {
+      flex: 1;
+      text-align: left;
+      overflow: hidden;
+    }
+
+    .milestone-due {
+      font-size: 11px;
+      font-weight: 900;
+      color: var(--du-black);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .milestone-sub {
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--du-dark-gray);
+    }
+
+    /* Middle & Lower Crisp Pure White Gregorian Calendar Card */
+    .calendar-sheet {
+      flex: 1;
+      min-height: 0;
+      background: var(--du-white);
+      color: var(--du-black);
+      border-top: 3px solid var(--du-black);
+      border-top-left-radius: 24px;
+      border-top-right-radius: 24px;
+      padding: 10px 12px 10px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .cal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 6px;
+      flex-shrink: 0;
+    }
+
+    .month-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 2px solid var(--du-black);
+      background: var(--du-white);
+      color: var(--du-black);
+      font-weight: 900;
+      font-size: 13px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-btn:active {
+      background: var(--du-light-gray);
+    }
+
+    .month-label {
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--du-black);
+      min-width: 126px;
+      text-align: center;
+    }
+
+    .add-task-btn {
+      background: var(--du-red);
+      color: var(--du-white);
+      border: 2px solid var(--du-black);
+      border-radius: 9px;
+      padding: 5px 10px;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      box-shadow: 0 2px 0 var(--du-black);
+      white-space: nowrap;
+    }
+
+    .add-task-btn:active {
+      transform: translateY(1px);
+      box-shadow: 0 1px 0 var(--du-black);
+    }
+
+    /* Quick Milestone Jump Strip */
+    .quick-pills {
+      display: flex;
+      gap: 5px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 4px;
+      flex-shrink: 0;
+      scrollbar-width: none;
+    }
+    .quick-pills::-webkit-scrollbar { display: none; }
+
+    .q-pill {
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1.5px solid var(--du-black);
+      background: #F4F4F5;
+      color: var(--du-black);
+      white-space: nowrap;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .q-pill.final {
+      background: var(--du-red);
+      color: var(--du-white);
+    }
+
+    /* Weekday Bar */
+    .weekdays-row {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      background: var(--du-black);
+      color: var(--du-white);
+      border-radius: 8px;
+      padding: 4px 2px;
+      margin-bottom: 5px;
+      text-align: center;
+      font-size: 9.5px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      flex-shrink: 0;
+    }
+
+    /* Calendar Grid */
+    .days-grid {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      grid-auto-rows: 1fr;
+      gap: 4px;
+    }
+
+    .day-cell {
+      border: 1.5px solid #D4D4D8;
+      border-radius: 9px;
+      background: var(--du-white);
+      padding: 3px 3px 2px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      overflow: hidden;
+      transition: border-color 0.12s, background-color 0.12s;
+      position: relative;
+    }
+
+    .day-cell:hover {
+      border-color: var(--du-black);
+      background: #FAFAFA;
+    }
+
+    .day-cell.empty {
+      background: #F7F7F8;
+      border-color: #ECECEE;
+      cursor: default;
+    }
+
+    .day-cell.has-due {
+      border: 2px solid var(--du-black);
+      background: #FFF6F5;
+    }
+
+    .day-cell.final-day {
+      border: 2.5px solid var(--du-black);
+      background: var(--du-red);
+      color: var(--du-white);
+    }
+
+    .day-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .day-num {
+      font-size: 11px;
+      font-weight: 900;
+      color: var(--du-black);
+    }
+
+    .day-cell.final-day .day-num {
+      color: var(--du-white);
+    }
+
+    .day-count-badge {
+      font-size: 8px;
+      font-weight: 900;
+      background: var(--du-black);
+      color: var(--du-white);
+      border-radius: 4px;
+      padding: 0 4px;
+      line-height: 1.35;
+    }
+
+    .day-cell.final-day .day-count-badge {
+      background: var(--du-white);
+      color: var(--du-red);
+    }
+
+    .day-tags {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      overflow: hidden;
+    }
+
+    .day-tag {
+      font-size: 7.5px;
+      font-weight: 800;
+      line-height: 1.15;
+      padding: 1.5px 3px;
+      border-radius: 4px;
+      color: var(--du-white);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .cat-red { background: var(--du-red); }
+    .cat-black { background: var(--du-black); }
+    .cat-gray { background: var(--du-dark-gray); }
+    .cat-crimson { background: #9E1B12; }
+
+    .day-cell.final-day .day-tag {
+      background: var(--du-black);
+      color: var(--du-white);
+    }
+
+    .cal-footer-hint {
+      margin-top: 5px;
+      text-align: center;
+      font-size: 9.5px;
+      font-weight: 800;
+      color: var(--du-dark-gray);
+      flex-shrink: 0;
+    }
+
+    /* Slide-Up 24-Hour Day Schedule Drawer */
+    .drawer-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(20, 18, 16, 0.72);
+      display: none;
+      flex-direction: column;
+      justify-content: flex-end;
+      z-index: 30;
+    }
+
+    .drawer-backdrop.open {
+      display: flex;
+    }
+
+    .day-drawer {
+      background: var(--du-white);
+      color: var(--du-black);
+      border-top: 3px solid var(--du-black);
+      border-top-left-radius: 22px;
+      border-top-right-radius: 22px;
+      height: 82%;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      animation: slideUp 0.2s ease-out;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+
+    .drawer-header {
+      background: var(--du-black);
+      color: var(--du-white);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .drawer-title-group h3 {
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+    }
+
+    .drawer-title-group p {
+      font-size: 10.5px;
+      color: var(--du-light-gray);
+      font-weight: 600;
+    }
+
+    .drawer-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .drawer-add-btn {
+      background: var(--du-red);
+      color: var(--du-white);
+      border: 1.5px solid var(--du-white);
+      border-radius: 8px;
+      padding: 5px 9px;
+      font-size: 10.5px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .drawer-close-btn {
+      background: var(--du-dark-gray);
+      color: var(--du-white);
+      border: 1.5px solid var(--du-white);
+      border-radius: 8px;
+      width: 28px;
+      height: 28px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    /* Scrollable 24-Hour List */
+    .hourly-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 8px 12px 18px;
+    }
+
+    .hour-row {
+      display: flex;
+      align-items: stretch;
+      gap: 8px;
+      min-height: 44px;
+      border-bottom: 1px solid #E4E4E7;
+      padding: 5px 0;
+    }
+
+    .hour-label {
+      width: 48px;
+      font-size: 10.5px;
+      font-weight: 900;
+      color: var(--du-dark-gray);
+      padding-top: 3px;
+      flex-shrink: 0;
+    }
+
+    .hour-slot-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .empty-hour-add {
+      align-self: flex-start;
+      background: transparent;
+      border: 1px dashed #C8C7C7;
+      color: var(--du-dark-gray);
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .empty-hour-add:hover {
+      border-color: var(--du-black);
+      color: var(--du-black);
+    }
+
+    /* Task Card Inside Hourly Row */
+    .task-card {
+      background: #FAFAFA;
+      border: 2px solid var(--du-black);
+      border-left-width: 6px;
+      border-radius: 10px;
+      padding: 8px 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .task-card.cat-red { border-left-color: var(--du-red); background: #FFF8F7; }
+    .task-card.cat-black { border-left-color: var(--du-black); }
+    .task-card.cat-gray { border-left-color: var(--du-dark-gray); }
+    .task-card.cat-crimson { border-left-color: #9E1B12; background: #FFF8F7; }
+
+    .task-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    .task-card-title {
+      font-size: 12px;
+      font-weight: 900;
+      color: var(--du-black);
+    }
+
+    .task-card-notes {
+      font-size: 10.5px;
+      color: var(--du-dark-gray);
+      margin-top: 2px;
+    }
+
+    .task-del-btn {
+      background: transparent;
+      border: none;
+      color: var(--du-dark-gray);
+      font-size: 12px;
+      font-weight: 900;
+      cursor: pointer;
+      padding: 2px 5px;
+    }
+
+    .task-controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .ctrl-btn {
+      flex: 1;
+      min-width: 115px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      border: 1.5px solid var(--du-black);
+      font-size: 10px;
+      font-weight: 900;
+      cursor: pointer;
+      background: var(--du-white);
+      color: var(--du-black);
+    }
+
+    .ctrl-btn.active-alarm {
+      background: var(--du-red);
+      color: var(--du-white);
+    }
+
+    .ctrl-btn.active-reminder {
+      background: var(--du-black);
+      color: var(--du-white);
+    }
+
+    .customize-rem-btn {
+      padding: 6px 8px;
+      border-radius: 8px;
+      border: 1.5px solid var(--du-black);
+      background: var(--du-light-gray);
+      color: var(--du-black);
+      font-size: 10px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .rem-summary-line {
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--du-dark-gray);
+      background: #EFEFEF;
+      padding: 4px 7px;
+      border-radius: 6px;
+    }
+
+    /* Modals (Add Task & Reminder Customization) */
+    .modal-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(20, 18, 16, 0.8);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 50;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 380px;
+      background: var(--du-white);
+      color: var(--du-black);
+      border: 3px solid var(--du-black);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+    }
+
+    .modal-head {
+      background: var(--du-red);
+      color: var(--du-white);
+      padding: 11px 14px;
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      border-bottom: 2px solid var(--du-black);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-body {
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      max-height: 72vh;
+      overflow-y: auto;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .field-group label {
+      font-size: 10.5px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--du-black);
+    }
+
+    .field-group input[type="text"],
+    .field-group input[type="date"],
+    .field-group select {
+      width: 100%;
+      padding: 7px 9px;
+      border: 2px solid var(--du-black);
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--du-black);
+      background: var(--du-white);
+    }
+
+    .field-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .swatch-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .swatch-btn {
+      flex: 1;
+      padding: 6px 4px;
+      border-radius: 8px;
+      border: 2px solid var(--du-black);
+      color: var(--du-white);
+      font-size: 10px;
+      font-weight: 900;
+      cursor: pointer;
+      opacity: 0.65;
+    }
+
+    .swatch-btn.selected {
+      opacity: 1;
+      box-shadow: 0 0 0 2px var(--du-white), 0 0 0 4px var(--du-black);
+    }
+
+    .toggle-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #F4F4F5;
+      border: 1.5px solid var(--du-black);
+      border-radius: 8px;
+      padding: 7px 9px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .modal-foot {
+      display: flex;
+      gap: 8px;
+      padding: 10px 14px 12px;
+      border-top: 1.5px solid #E4E4E7;
+      background: #FAFAFA;
+    }
+
+    .btn-secondary {
+      flex: 1;
+      padding: 8px;
+      border-radius: 9px;
+      border: 2px solid var(--du-black);
+      background: var(--du-white);
+      color: var(--du-black);
+      font-size: 11.5px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      flex: 1.3;
+      padding: 8px;
+      border-radius: 9px;
+      border: 2px solid var(--du-black);
+      background: var(--du-red);
+      color: var(--du-white);
+      font-size: 11.5px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    /* Foreground Lock Screen Notification Override Banner */
+    .fg-override-banner {
+      position: absolute;
+      top: 34px;
+      left: 12px;
+      right: 12px;
+      background: var(--du-black);
+      color: var(--du-white);
+      border: 3px solid var(--du-white);
+      border-radius: 16px;
+      padding: 12px 14px;
+      z-index: 90;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.85);
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .fg-override-banner.show {
+      display: flex;
+      animation: popIn 0.2s ease-out;
+    }
+
+    @keyframes popIn {
+      from { transform: translateY(-16px) scale(0.96); opacity: 0; }
+      to { transform: translateY(0) scale(1); opacity: 1; }
+    }
+
+    .fg-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--du-red);
+    }
+
+    .fg-title {
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .fg-dismiss {
+      align-self: flex-end;
+      background: var(--du-red);
+      color: var(--du-white);
+      border: 1.5px solid var(--du-white);
+      border-radius: 8px;
+      padding: 5px 12px;
+      font-size: 11px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="phone-frame" id="lockScreenApp">
+    <!-- Foreground Lock Screen Display Override Alert -->
+    <div class="fg-override-banner" id="fgBanner" role="alert">
+      <div class="fg-head">
+        <span id="fgAlertType">LOCK SCREEN OVERRIDE ALERT</span>
+        <span id="fgAlertTime">NOW</span>
+      </div>
+      <div class="fg-title" id="fgAlertTitle">CISP Research Paper Milestone</div>
+      <div style="font-size: 11px; color: #C8C7C7;" id="fgAlertSub">Foreground display override active.</div>
+      <button type="button" class="fg-dismiss" id="fgDismissBtn">Dismiss Alert</button>
+    </div>
+
+    <!-- Top Lock Screen Status Bar -->
+    <div class="status-bar">
+      <span>DAVENPORT UNIVERSITY • CISP</span>
+      <div class="status-icons">
+        <span id="activeAlarmCountBadge">⏰ 0 ALARMS</span>
+        <span>100%</span>
+      </div>
+    </div>
+
+    <!-- Top Lock Screen Clock, Countdown & Future Milestone Ticker -->
+    <header class="top-lock-area">
+      <div class="lock-icon-badge">
+        <span>🔒</span>
+        <span>LOCK SCREEN • PRESENTATION COUNTDOWN</span>
+      </div>
+
+      <div class="hero-clock du-outlined-text" id="heroClock">12:00</div>
+      <div class="hero-date du-outlined-text" id="heroDate">THURSDAY, NOVEMBER 19, 2026</div>
+
+      <!-- Countdown to December 6, 2026 -->
+      <div class="countdown-card">
+        <div class="countdown-title">
+          CISP TEAM PROJECT RESEARCH PAPER <span>DEC 6, 2026</span>
+        </div>
+        <div class="countdown-grid">
+          <div class="cd-box">
+            <div class="cd-num" id="cdDays">00</div>
+            <div class="cd-lbl">Days</div>
+          </div>
+          <div class="cd-box">
+            <div class="cd-num" id="cdHours">00</div>
+            <div class="cd-lbl">Hours</div>
+          </div>
+          <div class="cd-box">
+            <div class="cd-num" id="cdMins">00</div>
+            <div class="cd-lbl">Mins</div>
+          </div>
+          <div class="cd-box">
+            <div class="cd-num" id="cdSecs">00</div>
+            <div class="cd-lbl">Secs</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Future Milestone Due Dates Banner -->
+      <button type="button" class="milestone-banner" id="milestoneBannerBtn" title="Tap to open this milestone day">
+        <span class="milestone-pill" id="milestoneBadge">NEXT DUE</span>
+        <div class="milestone-text-wrap">
+          <div class="milestone-due" id="milestoneHeadline">Nov 19 • Literature Review &amp; Outline</div>
+          <div class="milestone-sub" id="milestoneSub">Tap banner to open hourly schedule &amp; alarms</div>
+        </div>
+        <span style="font-weight:900; color:#2D2A26; font-size:13px;">›</span>
+      </button>
+    </header>
+
+    <!-- Middle & Lower Crisp Pure White Gregorian Calendar -->
+    <main class="calendar-sheet">
+      <div class="cal-header">
+        <div class="month-nav">
+          <button type="button" class="nav-btn" id="prevMonthBtn" aria-label="Previous Month">‹</button>
+          <div class="month-label" id="monthLabel">NOVEMBER 2026</div>
+          <button type="button" class="nav-btn" id="nextMonthBtn" aria-label="Next Month">›</button>
+        </div>
+        <button type="button" class="add-task-btn" id="openAddTaskTopBtn">+ ADD TASK</button>
+      </div>
+
+      <!-- Quick Milestone Pills -->
+      <div class="quick-pills" id="quickMilestonePills"></div>
+
+      <!-- Gregorian Weekdays -->
+      <div class="weekdays-row">
+        <div>SUN</div>
+        <div>MON</div>
+        <div>TUE</div>
+        <div>WED</div>
+        <div>THU</div>
+        <div>FRI</div>
+        <div>SAT</div>
+      </div>
+
+      <!-- Interactive Monthly Day Grid -->
+      <div class="days-grid" id="calendarGrid"></div>
+
+      <div class="cal-footer-hint">
+        Tap any calendar day once to open its 24-hour schedule, alarms &amp; reminders
+      </div>
+    </main>
+
+    <!-- Single-Tap Day 24-Hour Scrollable Drawer -->
+    <div class="drawer-backdrop" id="dayDrawerBackdrop">
+      <section class="day-drawer" aria-label="Hourly Day Schedule">
+        <div class="drawer-header">
+          <div class="drawer-title-group">
+            <h3 id="drawerDateTitle">Thursday, November 19, 2026</h3>
+            <p id="drawerDateSubtitle">24-Hour Task Timeline &amp; Lock Screen Alerts</p>
+          </div>
+          <div class="drawer-actions">
+            <button type="button" class="drawer-add-btn" id="drawerAddTaskBtn">+ Add Task</button>
+            <button type="button" class="drawer-close-btn" id="closeDrawerBtn" aria-label="Close">✕</button>
+          </div>
+        </div>
+        <div class="hourly-scroll" id="hourlyListContainer"></div>
+      </section>
+    </div>
+
+    <!-- Add Task Modal -->
+    <div class="modal-overlay" id="addTaskModal">
+      <form class="modal-card" id="addTaskForm">
+        <div class="modal-head">
+          <span>+ Add Calendar Task</span>
+          <button type="button" id="closeAddModalX" style="background:none;border:none;color:#fff;font-weight:900;cursor:pointer;">✕</button>
+        </div>
+        <div class="modal-body">
+          <div class="field-group">
+            <label for="taskTitleInput">Task / Milestone Title</label>
+            <input type="text" id="taskTitleInput" placeholder="e.g., Peer Review Draft Check" required />
+          </div>
+          <div class="field-row-2">
+            <div class="field-group">
+              <label for="taskDateInput">Date (2026)</label>
+              <input type="date" id="taskDateInput" min="2026-01-01" max="2026-12-31" required />
+            </div>
+            <div class="field-group">
+              <label for="taskHourInput">Hour Slot</label>
+              <select id="taskHourInput"></select>
+            </div>
+          </div>
+          <div class="field-group">
+            <label for="taskNotesInput">Notes / Deliverable Details</label>
+            <input type="text" id="taskNotesInput" placeholder="e.g., APA 7th citations &amp; slide deck sync" />
+          </div>
+          <div class="field-group">
+            <label>Davenport Accent Tag</label>
+            <div class="swatch-row" id="swatchRow">
+              <button type="button" class="swatch-btn cat-red selected" data-cat="cat-red">DU Red</button>
+              <button type="button" class="swatch-btn cat-black" data-cat="cat-black">Panther</button>
+              <button type="button" class="swatch-btn cat-gray" data-cat="cat-gray">Cool Gray</button>
+              <button type="button" class="swatch-btn cat-crimson" data-cat="cat-crimson">Scarlet</button>
+            </div>
+          </div>
+          <label class="toggle-line">
+            <span>⏰ Enable Auto-Set Alarm</span>
+            <input type="checkbox" id="taskAlarmCheck" checked />
+          </label>
+          <label class="toggle-line">
+            <span>🔔 Enable Reminder Notification</span>
+            <input type="checkbox" id="taskReminderCheck" checked />
+          </label>
+          <label class="toggle-line">
+            <span>📌 Show in Top Milestone Ticker</span>
+            <input type="checkbox" id="taskMilestoneCheck" checked />
+          </label>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn-secondary" id="cancelAddTaskBtn">Cancel</button>
+          <button type="submit" class="btn-primary">Save to Calendar</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Reminder Customization Modal -->
+    <div class="modal-overlay" id="reminderModal">
+      <form class="modal-card" id="reminderForm">
+        <div class="modal-head">
+          <span>🔔 Reminder Settings</span>
+          <button type="button" id="closeRemModalX" style="background:none;border:none;color:#fff;font-weight:900;cursor:pointer;">✕</button>
+        </div>
+        <div class="modal-body">
+          <div style="font-size:12px;font-weight:900;color:#2D2A26;" id="remTaskNameLabel">Task Name</div>
+          <div class="field-group">
+            <label for="remDelaySelect">Notification Delay / Lead Timing</label>
+            <select id="remDelaySelect">
+              <option value="0">At exact scheduled hour (0 min)</option>
+              <option value="5">5 minutes before</option>
+              <option value="15">15 minutes before</option>
+              <option value="30">30 minutes before</option>
+              <option value="60">1 hour before</option>
+              <option value="1440">1 day before</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="remSoundSelect">Alert Sound Profile</label>
+            <select id="remSoundSelect">
+              <option value="panther-chime">DU Panther Chime</option>
+              <option value="scarlet-pulse">Scarlet Pulse Synth</option>
+              <option value="academic-bell">Academic Bell</option>
+              <option value="urgent-beacon">Urgent Presentation Beacon</option>
+            </select>
+          </div>
+          <label class="toggle-line">
+            <span>📱 Foreground Display Override</span>
+            <input type="checkbox" id="remForegroundCheck" />
+          </label>
+          <button type="button" class="btn-secondary" id="testAlertBtn" style="width:100%;">
+            ▶ Preview Sound &amp; Foreground Override
+          </button>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn-secondary" id="cancelRemBtn">Cancel</button>
+          <button type="submit" class="btn-primary">Save Settings</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "du_cisp_lockscreen_tasks_v1";
+      const PRESENTATION_TARGET = new Date(2026, 11, 6, 9, 0, 0); // Dec 6, 2026 09:00 AM
+
+      const DEFAULT_TASKS = [
+        {
+          id: "m-nov19",
+          date: "2026-11-19",
+          hour: 17,
+          title: "Literature Review & Annotated Bib Due",
+          notes: "Submit 12 peer-reviewed sources in APA 7th format",
+          category: "cat-red",
+          isMilestone: true,
+          alarmEnabled: true,
+          reminderEnabled: true,
+          reminder: { delayMinutes: 30, sound: "panther-chime", foregroundOverride: true }
+        },
+        {
+          id: "m-nov22",
+          date: "2026-11-22",
+          hour: 18,
+          title: "Methodology & Data Architecture Lock",
+          notes: "Finalize research framework & empirical dataset tables",
+          category: "cat-black",
+          isMilestone: true,
+          alarmEnabled: true,
+          reminderEnabled: true,
+          reminder: { delayMinutes: 15, sound: "academic-bell", foregroundOverride: true }
+        },
+        {
+          id: "m-nov25",
+          date: "2026-11-25",
+          hour: 20,
+          title: "Complete Research Paper Rough Draft",
+          notes: "Full 15-page team draft compiled for internal review",
+          category: "cat-red",
+          isMilestone: true,
+          alarmEnabled: true,
+          reminderEnabled: true,
+          reminder: { delayMinutes: 60, sound: "scarlet-pulse", foregroundOverride: true }
+        },
+        {
+          id: "m-nov29",
+          date: "2026-11-29",
+          hour: 16,
+          title: "Team Slide Deck & Visuals Freeze",
+          notes: "Davenport University branded presentation slides locked",
+          category: "cat-gray",
+          isMilestone: true,
+          alarmEnabled: true,
+          reminderEnabled: true,
+          reminder: { delayMinutes: 30, sound: "panther-chime", foregroundOverride: false }
+        },
+        {
+          id: "m-dec02",
+          date: "2026-12-02",
+          hour: 19,
+          title: "Final Paper Submission & Turnitin Check",
+          notes: "Upload final PDF manuscript before 11:59 PM",
+          category: "cat-crimson",
+          isMilestone: true,
+          alarmEnabled: true,
+          reminderEnabled: true,
+          reminder: { delayMinutes: 60, sound: "urgent-beacon", foregroundOverride: true }
+        },
+        {
+          id: "m-dec04",
+          date: "2026-12-04",
+          hour: 17,
+          title: "Full Team Dress Rehearsal & Q&A Drill",
+          notes: "Timed 20-minute run-through with faculty rubric",
+          category: "cat-black",
+          isMilestone: true,
+          alarmEnabled: true,
+          reminderEnabled: true,
+          reminder: { delayMinutes: 15, sound: "panther-chime", foregroundOverride: true }
+        },
+        {
+          id: "m-dec06",
+          date: "2026-12-06",
+          hour: 9,
+          title: "CISP TEAM PROJECT PRESENTATION",
+          notes: "Final Research Paper Defense & Live Demonstration",
+          category: "cat-red",
+          isMilestone: true,
+          alarmEnabled: true,
+          reminderEnabled: true,
+          reminder: { delayMinutes: 30, sound: "urgent-beacon", foregroundOverride: true }
+        }
+      ];
+
+      function loadTasks() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+          }
+        } catch (e) {}
+        return JSON.parse(JSON.stringify(DEFAULT_TASKS));
+      }
+
+      function saveTasks() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+        } catch (e) {}
+        updateAlarmBadge();
+        renderQuickPills();
+        renderCalendar();
+      }
+
+      let tasks = loadTasks();
+      let viewYear = 2026;
+      let viewMonth = 10; // 0-indexed: 10 = November 2026
+      let selectedDateKey = "2026-11-19";
+      let tickerIndex = 0;
+      let selectedCategory = "cat-red";
+      let editingReminderTaskId = null;
+      let audioCtx = null;
+      let triggeredMinuteStamp = "";
+
+      function parseLocalDateKey(dateStr) {
+        const [y, m, d] = dateStr.split("-").map(Number);
+        return new Date(y, m - 1, d);
+      }
+
+      function formatDateKey(y, mZeroIndexed, d) {
+        const mm = String(mZeroIndexed + 1).padStart(2, "0");
+        const dd = String(d).padStart(2, "0");
+        return `${y}-${mm}-${dd}`;
+      }
+
+      function formatHourLabel(h) {
+        const suffix = h >= 12 ? "PM" : "AM";
+        const h12 = h % 12 === 0 ? 12 : h % 12;
+        return `${String(h12).padStart(2, "0")}:00 ${suffix}`;
+      }
+
+      function formatShortDate(dateStr) {
+        const dt = parseLocalDateKey(dateStr);
+        return dt.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+      }
+
+      function formatLongDate(dateStr) {
+        const dt = parseLocalDateKey(dateStr);
+        return dt.toLocaleDateString("en-US", {
+          weekday: "long",
+          month: "long",
+          day: "numeric",
+          year: "numeric"
+        });
+      }
+
+      /* Web Audio API Sound Synthesizer */
+      function playAlertTone(profile) {
+        try {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          if (!audioCtx) audioCtx = new Ctx();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+
+          const patterns = {
+            "panther-chime": [523.25, 659.25, 783.99, 1046.5],
+            "scarlet-pulse": [440, 880, 440, 880],
+            "academic-bell": [659.25, 523.25, 659.25],
+            "urgent-beacon": [880, 987.77, 880, 987.77, 1174.66]
+          };
+          const notes = patterns[profile] || patterns["panther-chime"];
+          const now = audioCtx.currentTime;
+
+          notes.forEach((freq, idx) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = profile === "scarlet-pulse" ? "sawtooth" : "triangle";
+            osc.frequency.setValueAtTime(freq, now + idx * 0.14);
+            gain.gain.setValueAtTime(0.001, now + idx * 0.14);
+            gain.gain.exponentialRampToValueAtTime(0.16, now + idx * 0.14 + 0.03);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.14 + 0.13);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + idx * 0.14);
+            osc.stop(now + idx * 0.14 + 0.14);
+          });
+        } catch (e) {}
+      }
+
+      function showForegroundAlert(typeLabel, title, subText, soundProfile) {
+        const banner = document.getElementById("fgBanner");
+        document.getElementById("fgAlertType").textContent = typeLabel;
+        document.getElementById("fgAlertTitle").textContent = title;
+        document.getElementById("fgAlertSub").textContent = subText;
+        document.getElementById("fgAlertTime").textContent = new Date().toLocaleTimeString([], {
+          hour: "2-digit",
+          minute: "2-digit"
+        });
+        banner.classList.add("show");
+        playAlertTone(soundProfile || "panther-chime");
+      }
+
+      document.getElementById("fgDismissBtn").addEventListener("click", () => {
+        document.getElementById("fgBanner").classList.remove("show");
+      });
+
+      /* Live Clock & Countdown Loop */
+      function updateClockAndCountdown() {
+        const now = new Date();
+        const hh = String(now.getHours()).padStart(2, "0");
+        const mm = String(now.getMinutes()).padStart(2, "0");
+        document.getElementById("heroClock").textContent = `${hh}:${mm}`;
+        document.getElementById("heroDate").textContent = now
+          .toLocaleDateString("en-US", {
+            weekday: "long",
+            month: "long",
+            day: "numeric",
+            year: "numeric"
+          })
+          .toUpperCase();
+
+        const diff = Math.max(0, PRESENTATION_TARGET.getTime() - now.getTime());
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const mins = Math.floor((diff / (1000 * 60)) % 60);
+        const secs = Math.floor((diff / 1000) % 60);
+
+        document.getElementById("cdDays").textContent = String(days).padStart(2, "0");
+        document.getElementById("cdHours").textContent = String(hours).padStart(2, "0");
+        document.getElementById("cdMins").textContent = String(mins).padStart(2, "0");
+        document.getElementById("cdSecs").textContent = String(secs).padStart(2, "0");
+
+        checkScheduledAlarmsAndReminders(now);
+      }
+
+      function checkScheduledAlarmsAndReminders(now) {
+        const stamp = `${now.getFullYear()}-${now.getMonth()}-${now.getDate()}-${now.getHours()}-${now.getMinutes()}`;
+        if (stamp === triggeredMinuteStamp) return;
+        triggeredMinuteStamp = stamp;
+
+        tasks.forEach((t) => {
+          const dt = parseLocalDateKey(t.date);
+          dt.setHours(t.hour, 0, 0, 0);
+
+          if (
+            t.alarmEnabled &&
+            dt.getFullYear() === now.getFullYear() &&
+            dt.getMonth() === now.getMonth() &&
+            dt.getDate() === now.getDate() &&
+            dt.getHours() === now.getHours() &&
+            now.getMinutes() === 0
+          ) {
+            showForegroundAlert(
+              "⏰ AUTO-ALARM TRIGGERED",
+              t.title,
+              `${formatShortDate(t.date)} at ${formatHourLabel(t.hour)} • ${t.notes || "CISP Milestone"}`,
+              (t.reminder && t.reminder.sound) || "urgent-beacon"
+            );
+          }
+
+          if (t.reminderEnabled && t.reminder) {
+            const remTime = new Date(dt.getTime() - (t.reminder.delayMinutes || 0) * 60000);
+            if (
+              remTime.getFullYear() === now.getFullYear() &&
+              remTime.getMonth() === now.getMonth() &&
+              remTime.getDate() === now.getDate() &&
+              remTime.getHours() === now.getHours() &&
+              remTime.getMinutes() === now.getMinutes()
+            ) {
+              const label = t.reminder.foregroundOverride
+                ? "📱 FOREGROUND REMINDER OVERRIDE"
+                : "🔔 SCHEDULED REMINDER";
+              showForegroundAlert(
+                label,
+                t.title,
+                `Due ${formatShortDate(t.date)} at ${formatHourLabel(t.hour)} (${t.reminder.delayMinutes}m lead)`,
+                t.reminder.sound
+              );
+            }
+          }
+        });
+      }
+
+      /* Milestone Ticker & Quick Pills */
+      function getSortedMilestones() {
+        return [...tasks]
+          .filter((t) => t.isMilestone)
+          .sort((a, b) => (a.date + String(a.hour).padStart(2, "0")).localeCompare(b.date + String(b.hour).padStart(2, "0")));
+      }
+
+      function updateMilestoneTicker() {
+        const milestones = getSortedMilestones();
+        if (milestones.length === 0) {
+          document.getElementById("milestoneBadge").textContent = "MILESTONES";
+          document.getElementById("milestoneHeadline").textContent = "No upcoming milestones";
+          document.getElementById("milestoneSub").textContent = "Tap + ADD TASK to schedule a due date";
+          return;
+        }
+        tickerIndex = tickerIndex % milestones.length;
+        const item = milestones[tickerIndex];
+        document.getElementById("milestoneBadge").textContent =
+          item.date === "2026-12-06" ? "FINAL DAY" : `DUE ${formatShortDate(item.date).toUpperCase()}`;
+        document.getElementById("milestoneHeadline").textContent = `${formatShortDate(item.date)} • ${item.title}`;
+        document.getElementById("milestoneSub").textContent = `${formatHourLabel(item.hour)} • Tap to open hourly schedule`;
+      }
+
+      document.getElementById("milestoneBannerBtn").addEventListener("click", () => {
+        const milestones = getSortedMilestones();
+        if (milestones.length === 0) return;
+        const item = milestones[tickerIndex % milestones.length];
+        const dt = parseLocalDateKey(item.date);
+        viewYear = dt.getFullYear();
+        viewMonth = dt.getMonth();
+        renderCalendar();
+        openDayDrawer(item.date);
+      });
+
+      function renderQuickPills() {
+        const wrap = document.getElementById("quickMilestonePills");
+        wrap.innerHTML = "";
+        const milestones = getSortedMilestones();
+        milestones.forEach((m) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "q-pill" + (m.date === "2026-12-06" ? " final" : "");
+          btn.textContent = `${formatShortDate(m.date)}: ${m.title.split(" ")[0]}`;
+          btn.addEventListener("click", () => {
+            const dt = parseLocalDateKey(m.date);
+            viewYear = dt.getFullYear();
+            viewMonth = dt.getMonth();
+            renderCalendar();
+            openDayDrawer(m.date);
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      function updateAlarmBadge() {
+        const count = tasks.filter((t) => t.alarmEnabled).length;
+        document.getElementById("activeAlarmCountBadge").textContent = `⏰ ${count} ALARM${count === 1 ? "" : "S"}`;
+      }
+
+      /* Render Monthly Gregorian Calendar */
+      function renderCalendar() {
+        const monthNames = [
+          "JANUARY", "FEBRUARY", "MARCH", "APRIL", "MAY", "JUNE",
+          "JULY", "AUGUST", "SEPTEMBER", "OCTOBER", "NOVEMBER", "DECEMBER"
+        ];
+        document.getElementById("monthLabel").textContent = `${monthNames[viewMonth]} ${viewYear}`;
+
+        const grid = document.getElementById("calendarGrid");
+        grid.innerHTML = "";
+
+        const firstDayOfWeek = new Date(viewYear, viewMonth, 1).getDay();
+        const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+
+        for (let i = 0; i < firstDayOfWeek; i++) {
+          const empty = document.createElement("div");
+          empty.className = "day-cell empty";
+          grid.appendChild(empty);
+        }
+
+        for (let day = 1; day <= daysInMonth; day++) {
+          const dateKey = formatDateKey(viewYear, viewMonth, day);
+          const dayTasks = tasks
+            .filter((t) => t.date === dateKey)
+            .sort((a, b) => a.hour - b.hour);
+
+          const cell = document.createElement("div");
+          cell.className = "day-cell";
+          if (dayTasks.length > 0) cell.classList.add("has-due");
+          if (dateKey === "2026-12-06") cell.classList.add("final-day");
+
+          const top = document.createElement("div");
+          top.className = "day-top";
+
+          const num = document.createElement("span");
+          num.className = "day-num";
+          num.textContent = day;
+          top.appendChild(num);
+
+          if (dayTasks.length > 0) {
+            const badge = document.createElement("span");
+            badge.className = "day-count-badge";
+            badge.textContent = dayTasks.length;
+            top.appendChild(badge);
+          }
+          cell.appendChild(top);
+
+          const tagsWrap = document.createElement("div");
+          tagsWrap.className = "day-tags";
+          dayTasks.slice(0, 2).forEach((t) => {
+            const tag = document.createElement("div");
+            tag.className = `day-tag ${t.category || "cat-red"}`;
+            tag.textContent = t.title;
+            tagsWrap.appendChild(tag);
+          });
+          cell.appendChild(tagsWrap);
+
+          cell.addEventListener("click", () => openDayDrawer(dateKey));
+          grid.appendChild(cell);
+        }
+      }
+
+      document.getElementById("prevMonthBtn").addEventListener("click", () => {
+        viewMonth--;
+        if (viewMonth < 0) {
+          viewMonth = 11;
+          viewYear--;
+        }
+        renderCalendar();
+      });
+
+      document.getElementById("nextMonthBtn").addEventListener("click", () => {
+        viewMonth++;
+        if (viewMonth > 11) {
+          viewMonth = 0;
+          viewYear++;
+        }
+        renderCalendar();
+      });
+
+      /* Single-Tap Day 24-Hour Drawer */
+      function openDayDrawer(dateKey) {
+        selectedDateKey = dateKey;
+        document.getElementById("drawerDateTitle").textContent = formatLongDate(dateKey);
+        const dayCount = tasks.filter((t) => t.date === dateKey).length;
+        document.getElementById("drawerDateSubtitle").textContent =
+          `${dayCount} scheduled task${dayCount === 1 ? "" : "s"} • Tap buttons below for auto-alarm & reminders`;
+        renderHourlyList();
+        document.getElementById("dayDrawerBackdrop").classList.add("open");
+      }
+
+      function closeDayDrawer() {
+        document.getElementById("dayDrawerBackdrop").classList.remove("open");
+      }
+
+      document.getElementById("closeDrawerBtn").addEventListener("click", closeDayDrawer);
+      document.getElementById("dayDrawerBackdrop").addEventListener("click", (e) => {
+        if (e.target.id === "dayDrawerBackdrop") closeDayDrawer();
+      });
+
+      function renderHourlyList() {
+        const container = document.getElementById("hourlyListContainer");
+        container.innerHTML = "";
+        const dayTasks = tasks.filter((t) => t.date === selectedDateKey);
+
+        for (let h = 0; h < 24; h++) {
+          const row = document.createElement("div");
+          row.className = "hour-row";
+
+          const lbl = document.createElement("div");
+          lbl.className = "hour-label";
+          lbl.textContent = formatHourLabel(h);
+          row.appendChild(lbl);
+
+          const slot = document.createElement("div");
+          slot.className = "hour-slot-content";
+
+          const hourTasks = dayTasks.filter((t) => t.hour === h);
+          if (hourTasks.length === 0) {
+            const quickAdd = document.createElement("button");
+            quickAdd.type = "button";
+            quickAdd.className = "empty-hour-add";
+            quickAdd.textContent = `+ Add at ${formatHourLabel(h)}`;
+            quickAdd.addEventListener("click", () => openAddTaskModal(selectedDateKey, h));
+            slot.appendChild(quickAdd);
+          } else {
+            hourTasks.forEach((task) => {
+              const card = document.createElement("div");
+              card.className = `task-card ${task.category || "cat-red"}`;
+
+              const top = document.createElement("div");
+              top.className = "task-card-top";
+
+              const info = document.createElement("div");
+              const titleEl = document.createElement("div");
+              titleEl.className = "task-card-title";
+              titleEl.textContent = task.title;
+              info.appendChild(titleEl);
+
+              if (task.notes) {
+                const notesEl = document.createElement("div");
+                notesEl.className = "task-card-notes";
+                notesEl.textContent = task.notes;
+                info.appendChild(notesEl);
+              }
+              top.appendChild(info);
+
+              const delBtn = document.createElement("button");
+              delBtn.type = "button";
+              delBtn.className = "task-del-btn";
+              delBtn.title = "Delete task";
+              delBtn.textContent = "🗑";
+              delBtn.addEventListener("click", () => {
+                tasks = tasks.filter((item) => item.id !== task.id);
+                saveTasks();
+                renderHourlyList();
+              });
+              top.appendChild(delBtn);
+              card.appendChild(top);
+
+              /* Button 1: Auto-Set Alarm & Button 2: Toggle Reminder Notifications */
+              const ctrlRow = document.createElement("div");
+              ctrlRow.className = "task-controls-row";
+
+              const alarmBtn = document.createElement("button");
+              alarmBtn.type = "button";
+              alarmBtn.className = "ctrl-btn" + (task.alarmEnabled ? " active-alarm" : "");
+              alarmBtn.textContent = task.alarmEnabled ? "⏰ Auto-Alarm: ON" : "⏰ Set Auto-Alarm";
+              alarmBtn.addEventListener("click", () => {
+                task.alarmEnabled = !task.alarmEnabled;
+                saveTasks();
+                renderHourlyList();
+                if (task.alarmEnabled) playAlertTone("panther-chime");
+              });
+              ctrlRow.appendChild(alarmBtn);
+
+              const remBtn = document.createElement("button");
+              remBtn.type = "button";
+              remBtn.className = "ctrl-btn" + (task.reminderEnabled ? " active-reminder" : "");
+              remBtn.textContent = task.reminderEnabled ? "🔔 Reminder: ON" : "🔔 Enable Reminder";
+              remBtn.addEventListener("click", () => {
+                task.reminderEnabled = !task.reminderEnabled;
+                saveTasks();
+                renderHourlyList();
+              });
+              ctrlRow.appendChild(remBtn);
+
+              const customBtn = document.createElement("button");
+              customBtn.type = "button";
+              customBtn.className = "customize-rem-btn";
+              customBtn.textContent = "⚙ Customize";
+              customBtn.addEventListener("click", () => openReminderModal(task.id));
+              ctrlRow.appendChild(customBtn);
+
+              card.appendChild(ctrlRow);
+
+              const rem = task.reminder || { delayMinutes: 15, sound: "panther-chime", foregroundOverride: false };
+              const summary = document.createElement("div");
+              summary.className = "rem-summary-line";
+              summary.textContent =
+                `Lead: ${rem.delayMinutes}m • Sound: ${rem.sound} • Foreground Override: ${rem.foregroundOverride ? "ON" : "OFF"}`;
+              card.appendChild(summary);
+
+              slot.appendChild(card);
+            });
+          }
+
+          row.appendChild(slot);
+          container.appendChild(row);
+        }
+
+        const firstTask = dayTasks.sort((a, b) => a.hour - b.hour)[0];
+        const targetHour = firstTask ? Math.max(0, firstTask.hour - 1) : 8;
+        container.scrollTop = targetHour * 46;
+      }
+
+      /* Add Task Modal Logic */
+      const hourSelect = document.getElementById("taskHourInput");
+      for (let h = 0; h < 24; h++) {
+        const opt = document.createElement("option");
+        opt.value = h;
+        opt.textContent = formatHourLabel(h);
+        hourSelect.appendChild(opt);
+      }
+
+      function openAddTaskModal(defaultDate, defaultHour) {
+        document.getElementById("taskTitleInput").value = "";
+        document.getElementById("taskNotesInput").value = "";
+        document.getElementById("taskDateInput").value = defaultDate || selectedDateKey || "2026-11-19";
+        document.getElementById("taskHourInput").value = String(defaultHour !== undefined ? defaultHour : 17);
+        document.getElementById("taskAlarmCheck").checked = true;
+        document.getElementById("taskReminderCheck").checked = true;
+        document.getElementById("taskMilestoneCheck").checked = true;
+        document.getElementById("addTaskModal").classList.add("open");
+      }
+
+      function closeAddTaskModal() {
+        document.getElementById("addTaskModal").classList.remove("open");
+      }
+
+      document.getElementById("openAddTaskTopBtn").addEventListener("click", () => {
+        openAddTaskModal(formatDateKey(viewYear, viewMonth, 19), 17);
+      });
+      document.getElementById("drawerAddTaskBtn").addEventListener("click", () => {
+        openAddTaskModal(selectedDateKey, 17);
+      });
+      document.getElementById("cancelAddTaskBtn").addEventListener("click", closeAddTaskModal);
+      document.getElementById("closeAddModalX").addEventListener("click", closeAddTaskModal);
+
+      document.querySelectorAll("#swatchRow .swatch-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#swatchRow .swatch-btn").forEach((b) => b.classList.remove("selected"));
+          btn.classList.add("selected");
+          selectedCategory = btn.dataset.cat;
+        });
+      });
+
+      document.getElementById("addTaskForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const title = document.getElementById("taskTitleInput").value.trim();
+        const dateVal = document.getElementById("taskDateInput").value;
+        const hourVal = parseInt(document.getElementById("taskHourInput").value, 10);
+        const notesVal = document.getElementById("taskNotesInput").value.trim();
+        if (!title || !dateVal) return;
+
+        const newTask = {
+          id: "task-" + Date.now(),
+          date: dateVal,
+          hour: hourVal,
+          title,
+          notes: notesVal,
+          category: selectedCategory,
+          isMilestone: document.getElementById("taskMilestoneCheck").checked,
+          alarmEnabled: document.getElementById("taskAlarmCheck").checked,
+          reminderEnabled: document.getElementById("taskReminderCheck").checked,
+          reminder: {
+            delayMinutes: 15,
+            sound: "panther-chime",
+            foregroundOverride: true
+          }
+        };
+
+        tasks.push(newTask);
+        const dt = parseLocalDateKey(dateVal);
+        viewYear = dt.getFullYear();
+        viewMonth = dt.getMonth();
+        selectedDateKey = dateVal;
+        saveTasks();
+        updateMilestoneTicker();
+        closeAddTaskModal();
+        if (document.getElementById("dayDrawerBackdrop").classList.contains("open")) {
+          renderHourlyList();
+        }
+      });
+
+      /* Reminder Customization Modal Logic */
+      function openReminderModal(taskId) {
+        const task = tasks.find((t) => t.id === taskId);
+        if (!task) return;
+        editingReminderTaskId = taskId;
+        const rem = task.reminder || { delayMinutes: 15, sound: "panther-chime", foregroundOverride: false };
+        document.getElementById("remTaskNameLabel").textContent = `${task.title} (${formatHourLabel(task.hour)})`;
+        document.getElementById("remDelaySelect").value = String(rem.delayMinutes);
+        document.getElementById("remSoundSelect").value = rem.sound;
+        document.getElementById("remForegroundCheck").checked = Boolean(rem.foregroundOverride);
+        document.getElementById("reminderModal").classList.add("open");
+      }
+
+      function closeReminderModal() {
+        document.getElementById("reminderModal").classList.remove("open");
+        editingReminderTaskId = null;
+      }
+
+      document.getElementById("cancelRemBtn").addEventListener("click", closeReminderModal);
+      document.getElementById("closeRemModalX").addEventListener("click", closeReminderModal);
+
+      document.getElementById("testAlertBtn").addEventListener("click", () => {
+        const sound = document.getElementById("remSoundSelect").value;
+        const fg = document.getElementById("remForegroundCheck").checked;
+        const delay = document.getElementById("remDelaySelect").value;
+        const task = tasks.find((t) => t.id === editingReminderTaskId);
+        if (fg) {
+          showForegroundAlert(
+            "📱 FOREGROUND DISPLAY OVERRIDE PREVIEW",
+            task ? task.title : "CISP Milestone Alert",
+            `Delay lead: ${delay} min • Sound: ${sound}`,
+            sound
+          );
+        } else {
+          playAlertTone(sound);
+        }
+      });
+
+      document.getElementById("reminderForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const task = tasks.find((t) => t.id === editingReminderTaskId);
+        if (task) {
+          task.reminderEnabled = true;
+          task.reminder = {
+            delayMinutes: parseInt(document.getElementById("remDelaySelect").value, 10),
+            sound: document.getElementById("remSoundSelect").value,
+            foregroundOverride: document.getElementById("remForegroundCheck").checked
+          };
+          saveTasks();
+          renderHourlyList();
+        }
+        closeReminderModal();
+      });
+
+      /* Initialize App */
+      updateAlarmBadge();
+      renderQuickPills();
+      renderCalendar();
+      updateMilestoneTicker();
+      updateClockAndCountdown();
+      setInterval(updateClockAndCountdown, 1000);
+      setInterval(() => {
+        tickerIndex++;
+        updateMilestoneTicker();
+      }, 4500);
+    })();
+  </script>
+</body>
+</html>
+
